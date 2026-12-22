@@ -1,0 +1,33 @@
+name: Build extension
+
+on:
+  pull_request:
+    branches:
+      - use-forked-sieve-repository
+    types: [closed]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/upload-artifact@v6
+        with:
+          name: extension-packages
+          path: |
+            build/ImagusReborn_Chrome_*.zip
+            build/ImagusReborn_Firefox_*.zip
+          if-no-files-found: error
