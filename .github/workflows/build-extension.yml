@@ -1,17 +1,15 @@
 name: Build extension
 
 on:
-  pull_request:
+  push:
     branches:
       - use-forked-sieve-repository
-    types: [closed]
 
 permissions:
   contents: read
 
 jobs:
   build:
-    if: github.event.pull_request.merged == true
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
